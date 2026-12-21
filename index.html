@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#03151b" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="icon" href="./assets/star-WQOQn6EM.svg" type="image/svg+xml" />
+  <title>一棵送给你的圣诞树</title>
+  <script type="module" crossorigin src="./assets/index-WDk4jzDw.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B51IOpgt.css">
+</head>
+<body>
+  <main>
+    <canvas id="scene" aria-label="星河圣诞树，轻点撒星光，滑动旋转，双指缩放"></canvas>
+    <img id="still" alt="星河圣诞树" hidden />
+    <div class="night" aria-hidden="true"></div>
+    <canvas id="garland" aria-hidden="true"></canvas>
+    <header>
+      <h1>Merry Christmas</h1>
+      <p class="dedication"><span id="dedication">把这一树星光，送给你</span></p>
+    </header>
+    <button id="music" aria-label="开启音乐" aria-pressed="false" title="开启音乐">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M9 17.5V6l11-2v11.5M9 9l11-2"/>
+        <ellipse cx="6" cy="17.5" rx="3" ry="2.4"/><ellipse cx="17" cy="15.5" rx="3" ry="2.4"/>
+        <path class="mute" d="M3 3l18 18"/>
+      </svg>
+    </button>
+    <div id="status" role="status">正在点亮星星…</div>
+    <canvas id="finale" role="img" hidden></canvas>
+    <nav aria-label="圣诞树互动">
+      <button id="scatter" class="side" aria-pressed="false">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 5q.5 10 8 11-7.5 1-8 11-.5-10-8-11 7.5-1 8-11ZM25 2v8m-4-4h8M6 21v7m-3.5-3.5h7"/>
+          <path d="M10.5 11C4 7-1 9 6 16m15.5 5C28 25 33 23 26 16"/>
+        </svg><span>看星云</span>
+      </button>
+      <button id="open" class="seal" aria-haspopup="dialog">
+        <svg viewBox="0 0 28 24" aria-hidden="true">
+          <rect x="2" y="4" width="24" height="16" rx="2"/>
+          <path d="m3 5 11 9 11-9M3 19l7.5-7.5M25 19l-7.5-7.5"/>
+          <circle cx="14" cy="13" r="2.5" fill="currentColor"/>
+        </svg>拆开来信
+      </button>
+      <button id="fireworks" class="side" aria-pressed="false">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M15 28Q16 17 26 12M15 28q0-11-11-14M15 21Q12 8 4 8m12 9q1-8 6-12M13 11Q9 6 11 3M6 21l3 1M21 20q4-4 8-3M16 8l.5-3M25 23l2 1M8 27l1 .5"/>
+          <path d="M27 3v6m-3-3h6M4 1v4M2 3h4"/>
+        </svg><span>放烟花</span>
+      </button>
+    </nav>
+    <button id="stop" hidden>结束烟花</button>
+    <footer><a href="https://github.com/zwxll/galaxy-christmas-tree" target="_blank" rel="noopener noreferrer">星河圣诞树原作 · zwxll · 抖音 Vvxxx1223</a></footer>
+  </main>
+  <dialog id="letter" aria-labelledby="salutation">
+    <article>
+      <form method="dialog"><button id="close" aria-label="收起信纸" autofocus>×</button></form>
+      <div class="postmark" aria-hidden="true"></div>
+      <p class="date" lang="en">December 25</p>
+      <h2 id="salutation"></h2>
+      <div id="message"></div>
+      <p id="signature"></p>
+      <div class="end"><button id="wish" class="seal">为你放一场烟花</button></div>
+    </article>
+  </dialog>
+  <dialog id="album" aria-label="照片">
+    <form method="dialog"><button aria-label="收起照片">×</button></form>
+    <div id="prints"></div>
+  </dialog>
+  <noscript>圣诞快乐！请开启浏览器的 JavaScript，点亮这棵圣诞树。</noscript>
+  <script id="gift-data" type="application/json">{"to":"你","lines":["想送你一棵不会枯萎的圣诞树。","最亮的那颗星，留给你许愿。","剩下的星星，就分给往后的每一天吧。","愿你常有好消息，偶尔也有小惊喜。","圣诞快乐！"],"from":"一个惦记你的人","fireworkText":"圣诞快乐","theme":"classicEmerald"}</script>
+</body>
+</html>
