@@ -7,8 +7,8 @@
   <meta name="referrer" content="no-referrer" />
   <link rel="icon" href="./assets/star-WQOQn6EM.svg" type="image/svg+xml" />
   <title>一棵送给你的圣诞树</title>
-  <script type="module" crossorigin src="./assets/index-DAk1mgYB.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DgTcE3gf.css">
+  <script type="module" crossorigin src="./assets/index-BFBbtlbC.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DyKuFkIq.css">
 </head>
 <body>
   <main>
@@ -21,6 +21,9 @@
       <p class="dedication"><span id="dedication">把这一树星光，送给你</span></p>
     </header>
     <div id="controls" aria-label="互动设置">
+    <button id="photos-button" class="utility" aria-haspopup="dialog" title="添加照片">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m4 18 5-5 4 3 4-5 4 4"/></svg><span>照片</span>
+    </button>
     <button id="theme-button" class="utility" aria-haspopup="dialog" title="切换主题">
       <span id="theme-swatch" class="theme-swatch" aria-hidden="true"></span><span>主题</span>
     </button>
@@ -112,9 +115,22 @@
       <div class="end"><button id="wish" class="seal">为你放一场烟花</button></div>
     </article>
   </dialog>
-  <dialog id="album" aria-label="照片">
-    <form method="dialog"><button aria-label="收起照片">×</button></form>
-    <div id="prints"></div>
+  <dialog id="album" class="choice-dialog" aria-labelledby="album-title">
+    <form method="dialog"><button class="dialog-close" aria-label="关闭照片相册">×</button></form>
+    <h2 id="album-title">把照片放进星河</h2>
+    <p class="album-note">选择自己的照片，体验星云和烟花。照片只在当前页面使用，刷新后清除。</p>
+    <input type="file" id="album-picker" accept="image/*" multiple hidden>
+    <div class="album-actions">
+      <button id="album-add" type="button">＋ 选择照片</button>
+      <button id="album-clear" type="button" disabled>清空自选照片</button>
+    </div>
+    <p id="album-count" role="status">0 / 25 张</p>
+    <p id="album-feedback" role="status" hidden></p>
+    <div id="prints" aria-label="照片列表"></div>
+    <div class="album-actions album-experience">
+      <button id="album-scatter" type="button" disabled>看星云照片</button>
+      <button id="album-fireworks" type="button" disabled>放照片烟花</button>
+    </div>
   </dialog>
   <noscript>圣诞快乐！请开启浏览器的 JavaScript，点亮这棵圣诞树。</noscript>
   <script id="gift-data" type="application/json">{"to":"2-Z小姐","lines":["祝贺演出顺利成功呀！本来想圣诞节发给你的，反正也快到了！","之前想的距离比较远，就想到了做这样的一棵树","如果能让你开心一会儿，那花在它身上的时间就很值得。","希望这个冬天，常遇见好天气、好消息，还有让自己开心的小事。"],"from":"","fireworkText":"祝愿zzh喜乐常伴！","theme":"classicEmerald"}</script>
