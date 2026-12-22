@@ -7,8 +7,8 @@
   <meta name="referrer" content="no-referrer" />
   <link rel="icon" href="./assets/star-WQOQn6EM.svg" type="image/svg+xml" />
   <title>一棵送给你的圣诞树</title>
-  <script type="module" crossorigin src="./assets/index-WDk4jzDw.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-B51IOpgt.css">
+  <script type="module" crossorigin src="./assets/index-Af3pCprs.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DyEcTAyI.css">
 </head>
 <body>
   <main>
@@ -20,13 +20,46 @@
       <h1>Merry Christmas</h1>
       <p class="dedication"><span id="dedication">把这一树星光，送给你</span></p>
     </header>
-    <button id="music" aria-label="开启音乐" aria-pressed="false" title="开启音乐">
+    <div id="controls" aria-label="互动设置">
+    <button id="theme-button" class="utility" aria-haspopup="dialog" title="切换主题">
+      <span id="theme-swatch" class="theme-swatch" aria-hidden="true"></span><span>主题</span>
+    </button>
+    <button id="camera-button" class="utility" aria-pressed="false" title="开启摄像头手势">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="m15.5 10 6-3v10l-6-3"/></svg><span>手势</span>
+    </button>
+    <button id="music" class="utility" aria-label="开启音乐" aria-pressed="false" title="开启音乐">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M9 17.5V6l11-2v11.5M9 9l11-2"/>
         <ellipse cx="6" cy="17.5" rx="3" ry="2.4"/><ellipse cx="17" cy="15.5" rx="3" ry="2.4"/>
         <path class="mute" d="M3 3l18 18"/>
       </svg>
     </button>
+    </div>
+    <button id="desktop-toggle" class="utility" aria-controls="desktop-controls" aria-expanded="true">控制面板</button>
+    <aside id="desktop-controls" aria-label="电脑端控制面板">
+      <div class="desktop-heading"><strong>圣诞树控制</strong><button id="desktop-hide" aria-label="收起控制面板">×</button></div>
+      <div id="desktop-themes" aria-label="主题配色"></div>
+      <label class="desktop-quality">渲染画质
+        <select id="desktop-quality"><option value="low">流畅</option><option value="medium" selected>标准</option><option value="high">精细</option></select>
+      </label>
+      <div class="desktop-actions">
+        <button id="desktop-rotate" type="button" aria-pressed="true">暂停旋转</button>
+        <button id="desktop-replay" type="button">重播开场</button>
+        <button id="desktop-reset" type="button">重置视角</button>
+        <button id="desktop-fullscreen" type="button">全屏欣赏</button>
+      </div>
+      <p class="desktop-hint">鼠标拖拽旋转 · 滚轮缩放<br>点击圣诞树撒落星光</p>
+    </aside>
+    <aside id="camera-panel" aria-label="摄像头手势" hidden>
+      <div class="camera-heading"><strong>手势交互</strong><button id="camera-close" aria-label="关闭摄像头">×</button></div>
+      <div class="camera-preview" hidden id="camera-preview">
+        <video id="camera-video" playsinline muted autoplay></video>
+        <canvas id="camera-skeleton" width="208" height="156" aria-hidden="true"></canvas>
+      </div>
+      <p id="camera-status" role="status"></p>
+      <p class="gesture-guide">✊ 握拳聚树 · 🖐 张掌散开<br>🤏 捏合星光/照片<br>3 → 2 → 1 放烟花 · 移动手掌旋转</p>
+    </aside>
+    <div id="hand-reticle" aria-hidden="true" hidden></div>
     <div id="status" role="status">正在点亮星星…</div>
     <canvas id="finale" role="img" hidden></canvas>
     <nav aria-label="圣诞树互动">
@@ -47,12 +80,26 @@
         <svg viewBox="0 0 32 32" aria-hidden="true">
           <path d="M15 28Q16 17 26 12M15 28q0-11-11-14M15 21Q12 8 4 8m12 9q1-8 6-12M13 11Q9 6 11 3M6 21l3 1M21 20q4-4 8-3M16 8l.5-3M25 23l2 1M8 27l1 .5"/>
           <path d="M27 3v6m-3-3h6M4 1v4M2 3h4"/>
-        </svg><span>放烟花</span>
+        </svg><span>烟花秀</span>
       </button>
     </nav>
     <button id="stop" hidden>结束烟花</button>
-    <footer><a href="https://github.com/zwxll/galaxy-christmas-tree" target="_blank" rel="noopener noreferrer">星河圣诞树原作 · zwxll · 抖音 Vvxxx1223</a></footer>
+    <footer><p id="tree-hint">随意点击一下圣诞树试试！</p><a href="https://github.com/zwxll/galaxy-christmas-tree" target="_blank" rel="noopener noreferrer">星河圣诞树原作 · zwxll · 抖音 Vvxxx1223</a></footer>
   </main>
+  <dialog id="theme-dialog" class="choice-dialog" aria-labelledby="theme-title">
+    <form method="dialog"><button class="dialog-close" aria-label="关闭主题选择">×</button></form>
+    <h2 id="theme-title">给星河换个颜色</h2>
+    <div id="theme-options" class="theme-options"></div>
+  </dialog>
+  <dialog id="fireworks-dialog" class="choice-dialog" aria-labelledby="fireworks-title">
+    <form method="dialog"><button class="dialog-close" aria-label="关闭烟花选择">×</button></form>
+    <h2 id="fireworks-title">今晚的烟花</h2>
+    <div class="firework-options">
+      <button data-show="blessing"><strong>✦ 文字祝福</strong><small>把专属祝福写进星光</small></button>
+      <button data-show="stars"><strong>✧ 星光烟花</strong><small>欣赏满天彩色烟花</small></button>
+      <button data-show="photos" id="photo-show-option"><strong>◎ 照片烟花</strong><small id="photo-show-note">照片化作粒子在夜空绽放</small></button>
+    </div>
+  </dialog>
   <dialog id="letter" aria-labelledby="salutation">
     <article>
       <form method="dialog"><button id="close" aria-label="收起信纸" autofocus>×</button></form>
@@ -69,6 +116,6 @@
     <div id="prints"></div>
   </dialog>
   <noscript>圣诞快乐！请开启浏览器的 JavaScript，点亮这棵圣诞树。</noscript>
-  <script id="gift-data" type="application/json">{"to":"你","lines":["想送你一棵不会枯萎的圣诞树。","最亮的那颗星，留给你许愿。","剩下的星星，就分给往后的每一天吧。","愿你常有好消息，偶尔也有小惊喜。","圣诞快乐！"],"from":"一个惦记你的人","fireworkText":"圣诞快乐","theme":"classicEmerald"}</script>
+  <script id="gift-data" type="application/json">{"to":"2-Z小姐","lines":["祝贺演出顺利成功呀！本来想圣诞节发给你的，反正也快到了！","之前想的距离比较远，就想到了做这样的一棵树","如果能让你开心一会儿，那花在它身上的时间就很值得。","希望这个冬天，常遇见好天气、好消息，还有让自己开心的小事。"],"from":"","fireworkText":"祝愿zzh喜乐常伴！","theme":"classicEmerald"}</script>
 </body>
 </html>
